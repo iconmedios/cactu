@@ -1,0 +1,78 @@
+---
+const { lang } = Astro.props;
+
+const t = {
+    es: {
+        name: "Nombre Completo",
+        email: "Correo Electrónico",
+        message: "Mensaje",
+        send: "Enviar Mensaje",
+        placeholders: {
+            name: "Tu nombre...",
+            email: "ejemplo@correo.com",
+            message: "Escribe tu duda o solicitud aquí..."
+        }
+    },
+    en: {
+        name: "Full Name",
+        email: "Email Address",
+        message: "Message",
+        send: "Send Message",
+        placeholders: {
+            name: "Your name...",
+            email: "example@mail.com",
+            message: "Write your question or request here..."
+        }
+    }
+}[lang as 'es' | 'en'];
+---
+
+<!-- 
+  Para activar el envío:
+  1. Ve a https://formspree.io/
+  2. Crea un formulario y copia tu ID.
+  3. Reemplaza el '#' en action por: https://formspree.io/f/TU_ID
+-->
+<form action="#" method="POST" class="flex flex-col gap-md bg-white p-md border border-gray-100 shadow-none">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <div class="flex flex-col gap-4">
+            <label class="text-[12px] font-medium uppercase tracking-widest text-primary/60 leading-none">{t.name}</label>
+            <input 
+                type="text" 
+                name="name" 
+                required 
+                placeholder={t.placeholders.name}
+                class="w-full bg-neutral-50 border-0 border-b border-gray-200 p-4 focus:ring-0 focus:border-accent transition-colors outline-none text-[15px] font-medium placeholder:text-primary/60 placeholder:font-normal"
+            />
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="text-[12px] font-medium uppercase tracking-widest text-primary/60 leading-none">{t.email}</label>
+            <input 
+                type="email" 
+                name="email" 
+                required 
+                placeholder={t.placeholders.email}
+                class="w-full bg-neutral-50 border-0 border-b border-gray-200 p-4 focus:ring-0 focus:border-accent transition-colors outline-none text-[15px] font-medium placeholder:text-primary/60 placeholder:font-normal"
+            />
+        </div>
+    </div>
+    
+    <div class="flex flex-col gap-4">
+        <label class="text-[12px] font-medium uppercase tracking-widest text-primary/60 leading-none">{t.message}</label>
+        <textarea 
+            name="message" 
+            rows="6" 
+            required 
+            placeholder={t.placeholders.message}
+            class="w-full bg-neutral-50 border-0 border-b border-gray-200 p-4 focus:ring-0 focus:border-accent transition-colors outline-none resize-none text-[15px] font-medium placeholder:text-primary/60 placeholder:font-normal"
+        ></textarea>
+    </div>
+
+    <div class="pt-6">
+        <button type="submit" class="btn bg-neutral-800 px-16 h-16 text-white font-medium uppercase tracking-widest text-sm rounded-none border-0 shadow-none hover:bg-accent/90 transition-all">
+            {t.send}
+        </button>
+    </div>
+</form>
+
+

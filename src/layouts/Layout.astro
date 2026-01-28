@@ -1,0 +1,178 @@
+---
+import { siteContent } from "../web";
+import { Icon } from "astro-icon/components";
+import Seo from "../components/Seo.astro";
+
+interface Props {
+	title: string;
+    description?: string;
+    lang: "es" | "en";
+}
+
+const { title, description, lang } = Astro.props;
+const content = siteContent[lang];
+const nav = content.navigation;
+
+const currentPath = Astro.url.pathname;
+
+// Helper to get localized links
+const getLink = (path: string) => `/${lang}${path === '/' ? '' : path}`;
+const switchLangLink = currentPath.startsWith('/es') 
+    ? currentPath.replace('/es', '/en') 
+    : (currentPath.startsWith('/en') ? currentPath.replace('/en', '/es') : '/en');
+
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<Seo 
+            title={title} 
+            description={description || content.metadata.description}
+            lang={lang}
+        />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+	</head>
+	<body class="min-h-screen font-['Outfit'] bg-neutral-50 text-[#1d2640] text-base overflow-x-hidden">
+        <div class="drawer drawer-end">
+            <input id="mobile-menu" type="checkbox" class="drawer-toggle" />
+            <div class="drawer-content flex flex-col min-h-screen">
+                <!-- Header -->
+                <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+                    <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+                        <a href={getLink('/')} class="flex items-center">
+                            <img src="/svg/logo_onelifie.svg" alt="Onelife Fertility Logo" class="h-10 w-auto" />
+                        </a>
+
+                        <nav class="hidden lg:flex items-center gap-6">
+                            <a href={getLink('/')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.home}</a>
+                            <a href={getLink('/about')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.about}</a>
+                            <a href={getLink('/services')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.services}</a>
+                            <a href={getLink('/catalog')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.donorCatalog}</a>
+                            <a href={getLink('/tourism')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.medicalTourism}</a>
+                            <a href={getLink('/contact')} class="text-sm font-medium tracking-tight hover:text-[#169b8d] transition-colors">{nav.contact}</a>
+                            <a href={switchLangLink} class="btn btn-ghost btn-sm text-[#169b8d] font-medium flex items-center gap-2">
+                                <Icon name="carbon:language" class="w-4 h-4" />
+                                {nav.language}
+                            </a>
+                        </nav>
+
+                        <!-- Mobile Menu Button -->
+                        <div class="lg:hidden">
+                            <label for="mobile-menu" class="btn btn-ghost btn-square">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                            </label>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="flex-grow">
+                    <slot />
+                </main>
+
+                <!-- Footer -->
+                <footer class="bg-primary text-white pt-16 pb-8">
+                    <div class="container mx-auto px-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                            <div class="col-span-1 lg:col-span-2">
+                                <img src="/svg/logo_onelifie-white.svg" alt="Onelife Fertility Logo" class="h-12 w-auto mb-6" />
+                                <p class="text-gray-400 max-w-md leading-relaxed mb-8">
+                                    {content.footer.tagline}
+                                </p>
+                                <div class="flex gap-4">
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-white/50">
+                                        <Icon name="carbon:logo-facebook" class="w-5 h-5" />
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-white/50">
+                                        <Icon name="carbon:logo-instagram" class="w-5 h-5" />
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-white/50">
+                                        <Icon name="carbon:logo-linkedin" class="w-5 h-5" />
+                                    </a>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-6 text-white uppercase tracking-wider text-sm opacity-60">{nav.services}</h4>
+                                <ul class="space-y-4 text-white/90 text-[14px]">
+                                    <li><a href={getLink('/services')} class="hover:text-accent transition-colors">{nav.services}</a></li>
+                                    <li><a href={getLink('/catalog')} class="hover:text-accent transition-colors">{nav.donorCatalog}</a></li>
+                                    <li><a href={getLink('/tourism')} class="hover:text-accent transition-colors">{nav.medicalTourism}</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-6 text-white uppercase tracking-wider text-sm opacity-60">{nav.contact}</h4>
+                                <ul class="space-y-4 text-white/90 text-[14px]">
+                                    <li><a href={getLink('/')} class="hover:text-accent transition-colors">{nav.faq}</a></li>
+                                    <li><a href={getLink('/contact')} class="hover:text-accent transition-colors">{nav.contact}</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-white/10 pt-10 mt-12">
+                            <p class="text-[14px] text-white/40 leading-loose text-center max-w-4xl mx-auto">
+                                {content.footer.legal}
+                            </p>
+                            <p class="text-[14px] text-white/60 text-center mt-6 uppercase">
+                                &copy; {new Date().getFullYear()} ONELIFE FERTILITY. All rights reserved.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </div> 
+
+            <!-- Drawer Side (Mobile Menu) -->
+            <div class="drawer-side z-[60]">
+                <label for="mobile-menu" aria-label="close sidebar" class="drawer-overlay"></label>
+                <div class="min-h-full w-80 bg-primary text-white p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-12 mt-4">
+                        <img src="/svg/logo_onelifie-white.svg" alt="Onelife Fertility Logo" class="h-8 w-auto" />
+                        <label for="mobile-menu" class="btn btn-ghost btn-circle text-white/50 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </label>
+                    </div>
+
+                    <nav class="flex flex-col gap-2">
+                        <a href={getLink('/')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.home}</a>
+                        <a href={getLink('/about')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.about}</a>
+                        <a href={getLink('/services')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.services}</a>
+                        <a href={getLink('/catalog')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.donorCatalog}</a>
+                        <a href={getLink('/tourism')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.medicalTourism}</a>
+                        <a href={getLink('/contact')} class="py-4 text-lg font-light border-b border-white/5 hover:text-accent transition-all">{nav.contact}</a>
+                    </nav>
+
+                    <div class="mt-auto pt-8">
+                        <a href={switchLangLink} class="btn btn-outline border-white/20 text-white hover:bg-white hover:text-primary w-full flex items-center justify-center gap-2">
+                            <Icon name="carbon:language" class="w-5 h-5" />
+                            {nav.language}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+	</body>
+</html>
+
+<style is:global>
+    :root {
+        --primary: #1d2640;
+        --accent: #169b8d;
+    }
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+        scroll-behavior: smooth;
+	}
+    
+    .text-balance {
+        text-wrap: balance;
+    }
+</style>
